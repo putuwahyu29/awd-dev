@@ -1,9 +1,9 @@
 {
   "name": "AWD TelePhoto",
-  "tagline": "Galeri & Pencadangan Foto Otomatis HP Android",
-  "taglineEn": "Auto-Backup Photo Gallery for Android",
-  "description": "Amankan kenangan foto berharga Anda secara otomatis di latar belakang ke penyimpanan cloud pribadi tanpa membebani memori internal HP. Menghemat ruang penyimpanan ponsel dengan aman.",
-  "descriptionEn": "Safeguard your precious photos automatically in the background to your private cloud without consuming your phone internal storage.",
+  "tagline": "Pencadangan Foto Otomatis Galeri Android ke Cloud",
+  "taglineEn": "Automated Background Photo Backup for Android",
+  "description": "Aplikasi seluler Android native untuk sinkronisasi dan pencadangan galeri media secara berkala ke cloud pribadi secara efisien.",
+  "descriptionEn": "Native Android mobile application for periodic and encrypted gallery media synchronization to private cloud storage.",
   "icon": "/images/apps/awd-telephoto.png",
   "url": "https://teledrive.biz.id",
   "platforms": [

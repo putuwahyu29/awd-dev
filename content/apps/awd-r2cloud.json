@@ -1,15 +1,15 @@
 {
   "name": "AWD R2Cloud",
-  "tagline": "Pengelola Berkas Cloudflare R2 untuk Android",
-  "taglineEn": "Cloudflare R2 Object Storage Android Manager",
-  "description": "Aplikasi ponsel praktis untuk mencadangkan foto, berkas, dan dokumen ke Cloudflare R2 secara gratis dan cepat. Tanpa biaya unduhan bandwidth dengan keamanan enkripsi terpercaya.",
-  "descriptionEn": "A lightweight mobile app to backup and organize personal files on Cloudflare R2 object storage with zero download bandwidth fees and client-side encryption.",
+  "tagline": "Klien Seluler Android untuk Cloudflare R2 (S3-Compatible)",
+  "taglineEn": "Android Client for Cloudflare R2 Object Storage",
+  "description": "Aplikasi seluler native Android untuk mengelola bucket penyimpanan objek Cloudflare R2, transfer berkas, dan sinkronisasi cadangan otomatis.",
+  "descriptionEn": "Native Android mobile app to manage Cloudflare R2 object storage buckets, file transfers, and automated background backups.",
   "icon": "/images/apps/awd-r2cloud.png",
   "url": "https://github.com/putuwahyu29/awd-r2cloud-android",
   "platforms": [
     "Android"
   ],
-  "category": "Penyimpanan & Cloud",
+  "category": "Cloud & Berkas",
   "categoryEn": "Cloud & Storage",
   "status": "Live",
   "featured": true,

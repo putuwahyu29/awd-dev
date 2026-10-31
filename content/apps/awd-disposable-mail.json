@@ -1,9 +1,9 @@
 {
   "name": "AWD Disposable Mail",
-  "tagline": "Email Sementara Gratis Pelindung Privasi dari Spam",
-  "taglineEn": "Instant Disposable Temporary Email Service",
-  "description": "Dapatkan alamat email instan sekali pakai untuk mendaftar akun atau mencoba layanan baru tanpa khawatir kotak masuk asli Anda dibanjiri spam iklan dan surel promosi tak diinginkan.",
-  "descriptionEn": "Get an instant temporary email address for sign-ups and tests to keep your personal inbox clean and protected from spam and trackers.",
+  "tagline": "Layanan Email Sementara & Alias Serverless",
+  "taglineEn": "Serverless Temporary Email & Privacy Service",
+  "description": "Platform email sekali pakai dan alias surel privat berbasis serverless edge computing untuk pencegahan spam pada kotak masuk utama.",
+  "descriptionEn": "Serverless edge-powered temporary email and alias platform designed to keep primary inboxes clean from spam and unwanted subscriptions.",
   "icon": "/images/apps/awd-disposable-mail.png",
   "url": "https://github.com/putuwahyu29/awd-disposable-mail",
   "platforms": [

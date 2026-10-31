@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useMemo } from 'react';
-import { Search, Sparkles, Smartphone, Monitor, Globe, Layers, RotateCcw } from 'lucide-react';
+import { Search, Smartphone, Monitor, Globe, Layers, RotateCcw } from 'lucide-react';
 import { AppItem } from '@/lib/apps';
 import AppCard from './AppCard';
 import { useLanguage } from '@/context/LanguageContext';
@@ -11,15 +11,15 @@ interface AppsShowcaseProps {
 }
 
 export default function AppsShowcase({ initialApps }: AppsShowcaseProps) {
-  const { t, lang } = useLanguage();
+  const { t } = useLanguage();
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedPlatform, setSelectedPlatform] = useState<string>('all');
 
   const filterOptions = [
-    { id: 'all', label: t('Semua Perangkat', 'All Devices'), icon: Layers },
-    { id: 'android', label: t('HP Android', 'Android'), icon: Smartphone },
-    { id: 'desktop', label: t('Laptop & PC', 'Desktop / PC'), icon: Monitor },
-    { id: 'web', label: t('Web Browser', 'Web Browser'), icon: Globe },
+    { id: 'all', label: t('Semua', 'All'), icon: Layers },
+    { id: 'android', label: 'Android', icon: Smartphone },
+    { id: 'desktop', label: 'Desktop', icon: Monitor },
+    { id: 'web', label: 'Web', icon: Globe },
   ];
 
   const filteredApps = useMemo(() => {
@@ -69,37 +69,31 @@ export default function AppsShowcase({ initialApps }: AppsShowcaseProps) {
   }, [initialApps, selectedPlatform, searchQuery]);
 
   return (
-    <div className="space-y-8">
-      {/* Search & Platform Filter Controls */}
-      <div className="bg-card border border-main rounded-2xl p-4 sm:p-6 shadow-2xs space-y-4">
-        {/* Search Bar */}
-        <div className="relative">
-          <Search className="w-4 h-4 text-muted absolute left-3.5 top-1/2 -translate-y-1/2" />
+    <div className="space-y-6">
+      {/* Search & Filter Toolbar */}
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        {/* Search Input */}
+        <div className="relative flex-1 max-w-md">
+          <Search className="w-4 h-4 text-muted absolute left-3 top-1/2 -translate-y-1/2" />
           <input
             type="text"
-            placeholder={t(
-              'Cari aplikasi berdasarkan nama atau fungsi (misal: TeleDrive, cloud, foto, email)...',
-              'Search apps by name or purpose (e.g. TeleDrive, cloud, photo, email)...'
-            )}
+            placeholder={t('Cari nama aplikasi atau kata kunci...', 'Search apps by name or keywords...')}
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-main border border-main text-xs sm:text-sm font-sans text-main placeholder:text-muted focus:outline-none focus:border-blue-600 transition-colors"
+            className="w-full pl-9 pr-8 py-2 rounded-lg bg-card border border-main text-xs font-mono text-main placeholder:text-muted focus:outline-none focus:border-blue-600 transition-colors shadow-2xs"
           />
           {searchQuery && (
             <button
               onClick={() => setSearchQuery('')}
-              className="absolute right-3.5 top-1/2 -translate-y-1/2 text-xs font-mono text-muted hover:text-main px-1"
+              className="absolute right-2.5 top-1/2 -translate-y-1/2 text-xs font-mono text-muted hover:text-main px-1"
             >
               ✕
             </button>
           )}
         </div>
 
-        {/* Platform Quick Filter Pills */}
-        <div className="flex flex-wrap items-center gap-2 pt-1">
-          <span className="text-xs font-mono text-muted mr-1 font-medium hidden sm:inline-block">
-            {t('Filter Perangkat:', 'Filter Device:')}
-          </span>
+        {/* Platform Filter Pills */}
+        <div className="flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0">
           {filterOptions.map((opt) => {
             const Icon = opt.icon;
             const isActive = selectedPlatform === opt.id;
@@ -107,13 +101,13 @@ export default function AppsShowcase({ initialApps }: AppsShowcaseProps) {
               <button
                 key={opt.id}
                 onClick={() => setSelectedPlatform(opt.id)}
-                className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-mono transition-all font-semibold ${
+                className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-mono transition-colors font-medium shrink-0 ${
                   isActive
-                    ? 'bg-blue-600 text-white shadow-sm shadow-blue-500/20'
-                    : 'bg-main text-sub hover:text-main border border-main hover:border-blue-500/30'
+                    ? 'bg-blue-600 text-white'
+                    : 'bg-card text-sub hover:text-main border border-main hover:bg-card-hover'
                 }`}
               >
-                <Icon className="w-3.5 h-3.5" />
+                <Icon className="w-3 h-3" />
                 <span>{opt.label}</span>
               </button>
             );
@@ -125,63 +119,44 @@ export default function AppsShowcase({ initialApps }: AppsShowcaseProps) {
                 setSelectedPlatform('all');
                 setSearchQuery('');
               }}
-              className="inline-flex items-center gap-1 text-xs font-mono text-muted hover:text-blue-500 ml-auto transition-colors"
+              className="inline-flex items-center gap-1 text-xs font-mono text-muted hover:text-blue-500 pl-1 transition-colors shrink-0"
+              title={t('Reset Filter', 'Reset')}
             >
               <RotateCcw className="w-3 h-3" />
-              <span>{t('Reset Filter', 'Reset')}</span>
             </button>
           )}
         </div>
       </div>
 
-      {/* Results Header Counter */}
-      <div className="flex items-center justify-between text-xs font-mono text-sub px-1">
-        <span>
-          {t('Menampilkan', 'Showing')} <strong className="text-main font-bold">{filteredApps.length}</strong> {t('aplikasi siap pakai', 'ready-to-use apps')}
-        </span>
-        <span className="inline-flex items-center gap-1 text-emerald-600 dark:text-emerald-400 font-semibold">
-          <Sparkles className="w-3.5 h-3.5" />
-          {t('100% Gratis & Publik', '100% Free & Public')}
-        </span>
+      {/* Counter */}
+      <div className="text-xs font-mono text-sub">
+        {t('Menampilkan', 'Showing')} <span className="text-main font-semibold">{filteredApps.length}</span> {t('aplikasi', 'applications')}
       </div>
 
-      {/* Grid of App Cards */}
+      {/* Grid */}
       {filteredApps.length > 0 ? (
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
           {filteredApps.map((app) => (
             <AppCard key={app.slug} app={app} />
           ))}
         </div>
       ) : (
-        /* Empty State */
-        <div className="bg-card border border-main rounded-2xl p-12 text-center space-y-4 shadow-2xs">
-          <div className="w-14 h-14 mx-auto rounded-full bg-blue-500/10 flex items-center justify-center text-blue-500">
-            <Search className="w-6 h-6" />
-          </div>
-          <div className="space-y-1">
-            <h4 className="text-base sm:text-lg font-bold text-main">
-              {t('Aplikasi Tidak Ditemukan', 'No Apps Found')}
-            </h4>
-            <p className="text-sub text-xs sm:text-sm max-w-md mx-auto">
-              {t(
-                'Tidak ada aplikasi yang cocok dengan kata kunci atau filter yang Anda pilih. Coba gunakan kata kunci lain.',
-                'No applications match your search keywords or chosen device filter. Try using another keyword.'
-              )}
-            </p>
-          </div>
+        <div className="bg-card border border-main rounded-xl p-10 text-center space-y-3">
+          <p className="text-sub text-xs sm:text-sm">
+            {t('Tidak ada aplikasi yang sesuai dengan filter atau kata kunci.', 'No applications found matching your search.')}
+          </p>
           <button
             onClick={() => {
               setSearchQuery('');
               setSelectedPlatform('all');
             }}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-mono font-bold bg-blue-600 text-white hover:bg-blue-700 transition-colors shadow-sm"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-mono font-medium bg-main hover:bg-card-hover border border-main text-main transition-colors"
           >
-            <RotateCcw className="w-3.5 h-3.5" />
-            <span>{t('Tampilkan Semua Aplikasi', 'Show All Apps')}</span>
+            <RotateCcw className="w-3 h-3" />
+            <span>{t('Reset Filter', 'Reset Filter')}</span>
           </button>
         </div>
       )}
     </div>
   );
 }
-

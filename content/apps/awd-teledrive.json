@@ -1,9 +1,9 @@
 {
   "name": "AWD TeleDrive",
-  "tagline": "Penyimpanan Cloud Bebas Kuota Berbasis Telegram",
-  "taglineEn": "Unlimited Cloud Storage Powered by Telegram",
-  "description": "Simpan dokumen, berkas kerja, video, dan foto penting Anda dengan aman di awan tanpa khawatir batas kuota penyimpanan. Bebas biaya dan mudah dibuka dari perangkat mana saja.",
-  "descriptionEn": "Store your documents, work files, videos, and photos safely in the cloud with no storage limits. Completely free and easily accessible from any device.",
+  "tagline": "Penyimpanan Cloud Berbasis Infrastruktur Telegram MTProto",
+  "taglineEn": "Cloud Storage Client Powered by Telegram MTProto",
+  "description": "Platform penyimpanan awan multi-perangkat yang memanfaatkan infrastruktur Telegram secara langsung dari sisi klien untuk transfer dan pengelolaan berkas berukuran besar.",
+  "descriptionEn": "Multi-platform cloud storage client utilizing Telegram infrastructure directly on client-side for reliable file management and transfers.",
   "icon": "/images/apps/awd-teledrive.png",
   "url": "https://teledrive.biz.id",
   "platforms": [
@@ -13,7 +13,7 @@
     "macOS",
     "Linux"
   ],
-  "category": "Penyimpanan & Cloud",
+  "category": "Cloud & Berkas",
   "categoryEn": "Cloud & Storage",
   "status": "Live",
   "featured": true,
