@@ -1,0 +1,20 @@
+{
+  "name": "AWD DriveRouter",
+  "tagline": "Manajer & Sinkronisasi Multi-Cloud Lintas Perangkat",
+  "taglineEn": "Cross-Platform Multi-Cloud Storage Manager",
+  "description": "Kelola, pantau, dan selaraskan berbagai akun cloud drive Anda dalam satu tampilan praktis. Memudahkan pemindahan file antar-penyimpanan tanpa perlu repot membuka banyak aplikasi.",
+  "descriptionEn": "Manage, monitor, and synchronize multiple cloud storage drives in one unified interface. Effortlessly transfer files across storages without opening multiple apps.",
+  "icon": "/images/apps/awd-driverouter.png",
+  "url": "https://driverouter.biz.id",
+  "platforms": [
+    "Windows",
+    "macOS",
+    "Linux",
+    "Android"
+  ],
+  "category": "Alat & Produktivitas",
+  "categoryEn": "Tools & Productivity",
+  "status": "Live",
+  "featured": true,
+  "order": 3
+}

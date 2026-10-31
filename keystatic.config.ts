@@ -58,7 +58,7 @@ export default config({
         ),
     },
     navigation: {
-      '📁 KONTEN PORTOFOLIO': ['projects', 'certifications', 'publications'],
+      '📁 KONTEN PORTOFOLIO': ['apps', 'projects', 'certifications', 'publications'],
       '👤 PROFIL & INFORMASI': ['hero', 'about', 'cv', 'cvEn', 'contact', 'socials'],
       '⚙️ MASTER DATA': ['techStackMaster', 'categoriesMaster'],
     },
@@ -458,6 +458,58 @@ export default config({
     }),
   },
   collections: {
+    apps: collection({
+      label: 'Aplikasi Publik',
+      slugField: 'name',
+      path: 'content/apps/*',
+      format: { data: 'json' },
+      schema: {
+        name: fields.slug({ name: { label: 'Nama Aplikasi' } }),
+        tagline: fields.text({ label: 'Slogan / Tagline Singkat (ID)' }),
+        taglineEn: fields.text({ label: 'Tagline Singkat (EN)' }),
+        description: fields.text({
+          label: 'Deskripsi Manfaat (ID - Bahasa Ramah Awam)',
+          multiline: true,
+        }),
+        descriptionEn: fields.text({
+          label: 'Deskripsi Manfaat (EN)',
+          multiline: true,
+        }),
+        icon: fields.text({
+          label: 'URL / Path Ikon Aplikasi (misal: /images/projects/awd-teledrive/preview.jpg)',
+        }),
+        url: fields.text({
+          label: 'Website / Homepage Resmi Aplikasi',
+        }),
+        platforms: fields.array(fields.text({ label: 'Nama Platform' }), {
+          label: 'Perangkat yang Didukung (misal: Android, Windows, Web, macOS, Linux)',
+          itemLabel: (props) => props.value || 'Platform',
+        }),
+        category: fields.text({
+          label: 'Kategori Aplikasi (ID)',
+        }),
+        categoryEn: fields.text({
+          label: 'Kategori Aplikasi (EN)',
+        }),
+        status: fields.select({
+          label: 'Status Aplikasi',
+          options: [
+            { label: 'Siap Pakai / Live', value: 'Live' },
+            { label: 'Versi Beta', value: 'Beta' },
+            { label: 'Segera Hadir', value: 'Coming Soon' },
+          ],
+          defaultValue: 'Live',
+        }),
+        featured: fields.checkbox({
+          label: 'Aplikasi Unggulan (Tampilkan di Atas)',
+          defaultValue: true,
+        }),
+        order: fields.integer({
+          label: 'Urutan Tampilan (Angka kecil tampil lebih dulu)',
+          defaultValue: 1,
+        }),
+      },
+    }),
     projects: collection({
       label: 'Proyek',
       slugField: 'title',

@@ -1,4 +1,5 @@
 import { getProjects } from '@/lib/projects';
+import { getApps } from '@/lib/apps';
 import { getPublications } from '@/lib/publications';
 import { getCertifications } from '@/lib/certifications';
 import { getSocialChannels } from '@/lib/socials';
@@ -12,6 +13,7 @@ import Navbar from '@/components/Navbar';
 import HeroSection from '@/components/HeroSection';
 import AboutSection from '@/components/AboutSection';
 import ProjectsSection from '@/components/ProjectsSection';
+import FeaturedAppsSection from '@/components/FeaturedAppsSection';
 import GitHubReposSection from '@/components/GitHubReposSection';
 import PublicationsSection from '@/components/PublicationsSection';
 import CertificationsSection from '@/components/CertificationsSection';
@@ -23,14 +25,19 @@ import Footer from '@/components/Footer';
 export const revalidate = 3600;
 
 export default async function HomePage() {
-  const projects = await getProjects();
-  const publications = await getPublications();
-  const officialCerts = await getCertifications();
-  const socialChannels = await getSocialChannels();
+  const [projects, apps, publications, officialCerts, socialChannels] = await Promise.all([
+    getProjects(),
+    getApps(),
+    getPublications(),
+    getCertifications(),
+    getSocialChannels(),
+  ]);
 
-  const heroData = await getHeroData();
-  const aboutData = await getAboutData();
-  const contactData = await getContactData();
+  const [heroData, aboutData, contactData] = await Promise.all([
+    getHeroData(),
+    getAboutData(),
+    getContactData(),
+  ]);
 
   const blogPosts = await getLatestBlogPosts(3);
   const githubRepos = await getGitHubRepos(3);
@@ -42,6 +49,8 @@ export default async function HomePage() {
       <main>
         <HeroSection data={heroData} />
         <AboutSection data={aboutData} />
+
+        <FeaturedAppsSection apps={apps} />
 
         <ProjectsSection initialProjects={projects} isHomePage={true} limit={6} />
 

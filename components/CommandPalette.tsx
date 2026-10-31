@@ -15,6 +15,7 @@ import {
   Command,
   Tv,
   Link2,
+  Smartphone,
 } from 'lucide-react';
 import { SearchItem } from '@/app/api/search/route';
 import { useLanguage } from '@/context/LanguageContext';
@@ -119,10 +120,12 @@ export default function CommandPalette({ isOpen, onClose }: CommandPaletteProps)
 
   if (!isOpen) return null;
 
-  const categories = ['Semua', 'Tautan', 'Proyek', 'Sertifikasi', 'Publikasi', 'Blog', 'Media Sosial'];
+  const categories = ['Semua', 'Aplikasi', 'Tautan', 'Proyek', 'Sertifikasi', 'Publikasi', 'Blog', 'Media Sosial'];
 
   const getCategoryIcon = (cat: string) => {
     switch (cat) {
+      case 'Aplikasi':
+        return <Smartphone className="w-4 h-4 text-emerald-500" />;
       case 'Tautan':
         return <Link2 className="w-4 h-4 text-cyan-500" />;
       case 'Presentasi':

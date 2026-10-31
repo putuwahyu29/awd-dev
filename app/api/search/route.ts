@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server';
+import { getApps } from '@/lib/apps';
 import { getProjects } from '@/lib/projects';
 import { getPublications } from '@/lib/publications';
 import { getCertifications } from '@/lib/certifications';
@@ -9,14 +10,15 @@ export interface SearchItem {
   id: string;
   title: string;
   subtitle: string;
-  category: 'Proyek' | 'Sertifikasi' | 'Publikasi' | 'Blog' | 'Media Sosial' | 'Presentasi' | 'Tautan';
+  category: 'Aplikasi' | 'Proyek' | 'Sertifikasi' | 'Publikasi' | 'Blog' | 'Media Sosial' | 'Presentasi' | 'Tautan';
   url: string;
   isExternal?: boolean;
 }
 
 export async function GET() {
   try {
-    const [projects, publications, certs, socials, blogs] = await Promise.all([
+    const [apps, projects, publications, certs, socials, blogs] = await Promise.all([
+      getApps(),
       getProjects(),
       getPublications(),
       getCertifications(),
@@ -26,6 +28,14 @@ export async function GET() {
 
     const items: SearchItem[] = [
       // Quick Mode Shortcuts & Featured Portals
+      {
+        id: 'portal-apps',
+        title: '📱 Katalog Aplikasi & Software Publik (AWD Apps)',
+        subtitle: 'Koleksi aplikasi gratis siap pakai: AWD TeleDrive, AWD TelePhoto, AWD DriveRouter, dll (/apps)',
+        category: 'Aplikasi' as const,
+        url: '/apps',
+        isExternal: false,
+      },
       {
         id: 'mode-ai',
         title: '✨ AWD AI Assistant',
@@ -82,6 +92,16 @@ export async function GET() {
         url: '/presentation',
         isExternal: false,
       },
+
+      // Individual Public Apps (Direct access)
+      ...apps.map((app) => ({
+        id: `app-${app.slug}`,
+        title: `🚀 ${app.name} — ${app.tagline}`,
+        subtitle: `${app.description} (${app.platforms.join(', ')})`,
+        category: 'Aplikasi' as const,
+        url: app.url,
+        isExternal: true,
+      })),
 
       // Projects
       ...projects.map((p) => ({

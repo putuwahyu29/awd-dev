@@ -32,6 +32,10 @@ export default function Navbar() {
         setIsScrolled(false);
       }
 
+      if (window.location.pathname.startsWith('/apps') || window.location.pathname.startsWith('/aplikasi')) {
+        setActiveSection('apps');
+        return;
+      }
       const sections = ['home', 'about', 'projects', 'github', 'publications', 'certifications', 'creator', 'blog', 'contact'];
       const scrollPosition = window.scrollY + 200;
 
@@ -67,6 +71,7 @@ export default function Navbar() {
 
   const navLinks = [
     { name: t('Proyek', 'Projects'), href: '/#projects', id: 'projects' },
+    { name: t('Aplikasi', 'Apps'), href: '/apps', id: 'apps' },
     { name: 'GitHub', href: '/#github', id: 'github' },
     { name: t('Publikasi', 'Publications'), href: '/#publications', id: 'publications' },
     { name: t('Sertifikasi', 'Certifications'), href: '/#certifications', id: 'certifications' },
