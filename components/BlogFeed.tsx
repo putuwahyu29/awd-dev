@@ -189,6 +189,7 @@ export default function BlogFeed({ posts, tiktok }: BlogFeedProps) {
                         <img
                           src={video.thumbnailUrl}
                           alt={video.title}
+                          referrerPolicy="no-referrer"
                           className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                           loading="lazy"
                         />

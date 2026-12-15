@@ -5,7 +5,7 @@
   "description": "Aplikasi seluler Android native untuk sinkronisasi dan pencadangan galeri media secara berkala ke cloud pribadi secara efisien.",
   "descriptionEn": "Native Android mobile application for periodic and encrypted gallery media synchronization to private cloud storage.",
   "icon": "/images/apps/awd-telephoto.png",
-  "url": "https://teledrive.biz.id",
+  "url": "https://telephoto.biz.id",
   "platforms": [
     "Android"
   ],

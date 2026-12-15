@@ -59,7 +59,23 @@ export default function CredentialsSection({
   repos,
   speakingEvents = [],
 }: CredentialsSectionProps) {
-  const { t } = useLanguage();
+  const { lang, t } = useLanguage();
+
+  const formatSpeakingDate = (dateStr?: string) => {
+    if (!dateStr) return '';
+    const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(dateStr.trim());
+    if (!match) return dateStr;
+    const year = Number(match[1]);
+    const month = Number(match[2]) - 1;
+    const day = Number(match[3]);
+    const date = new Date(Date.UTC(year, month, day));
+    return new Intl.DateTimeFormat(lang === 'id' ? 'id-ID' : 'en-US', {
+      day: 'numeric',
+      month: 'long',
+      year: 'numeric',
+      timeZone: 'UTC',
+    }).format(date);
+  };
 
   const availableTabs: { key: TabKey; label: string; count: number }[] = [
     { key: 'speaking' as TabKey, label: t('Speaker', 'Speaking'), count: speakingEvents.length },
@@ -351,15 +367,19 @@ export default function CredentialsSection({
               {speakingEvents.map((item) => (
                 <div
                   key={item.slug}
-                  className="h-full rounded-xl bg-card border border-main hover:border-blue-500/50 transition-all overflow-hidden flex flex-col sm:flex-row shadow-2xs"
+                  role="button"
+                  tabIndex={0}
+                  onClick={() => setPreviewEvent(item)}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault();
+                      setPreviewEvent(item);
+                    }
+                  }}
+                  className="group h-full rounded-xl bg-card hover:bg-card-hover border border-main hover:border-blue-500/50 transition-all overflow-hidden flex flex-col sm:flex-row shadow-2xs cursor-pointer text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
                 >
                   {item.image && (
-                    <button
-                      type="button"
-                      onClick={() => setPreviewEvent(item)}
-                      aria-label={t(`Lihat poster ${item.title}`, `View poster for ${item.title}`)}
-                      className="group relative w-full h-56 sm:h-auto sm:w-44 sm:aspect-4/5 shrink-0 bg-main border-b sm:border-b-0 sm:border-r border-main overflow-hidden cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
-                    >
+                    <div className="relative w-full h-56 sm:h-auto sm:w-44 sm:aspect-4/5 shrink-0 bg-main border-b sm:border-b-0 sm:border-r border-main overflow-hidden">
                       <img
                         src={item.image}
                         alt={item.title}
@@ -377,7 +397,7 @@ export default function CredentialsSection({
                       <span className="absolute bottom-2 right-2 p-1.5 rounded-lg bg-black/60 text-white opacity-0 group-hover:opacity-100 transition-opacity backdrop-blur-xs">
                         <ZoomIn className="w-3.5 h-3.5" />
                       </span>
-                    </button>
+                    </div>
                   )}
 
                   <div className="p-4 sm:p-5 flex flex-col justify-between flex-1 min-w-0 gap-3">
@@ -400,7 +420,7 @@ export default function CredentialsSection({
                         {item.date && (
                           <span className="inline-flex items-center gap-1 text-[11px] font-mono text-muted shrink-0">
                             <Calendar className="w-3 h-3" />
-                            {item.date}
+                            {formatSpeakingDate(item.date)}
                           </span>
                         )}
                       </div>
@@ -434,6 +454,7 @@ export default function CredentialsSection({
                             href={item.slidesUrl}
                             target="_blank"
                             rel="noopener noreferrer"
+                            onClick={(e) => e.stopPropagation()}
                             className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-mono text-sub hover:text-main bg-main hover:bg-card-hover border border-main transition-colors"
                           >
                             <FileText className="w-3.5 h-3.5 text-blue-600 dark:text-blue-400" />
@@ -446,6 +467,7 @@ export default function CredentialsSection({
                             href={item.recordingUrl}
                             target="_blank"
                             rel="noopener noreferrer"
+                            onClick={(e) => e.stopPropagation()}
                             className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-mono text-sub hover:text-main bg-main hover:bg-card-hover border border-main transition-colors"
                           >
                             <Video className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
@@ -455,14 +477,10 @@ export default function CredentialsSection({
                         )}
                       </div>
 
-                      <button
-                        type="button"
-                        onClick={() => setPreviewEvent(item)}
-                        className="inline-flex items-center gap-1 text-[11px] font-mono font-semibold text-blue-600 dark:text-blue-400 hover:underline cursor-pointer ml-auto"
-                      >
+                      <span className="inline-flex items-center gap-1 text-[11px] font-mono font-semibold text-blue-600 dark:text-blue-400 group-hover:underline ml-auto">
                         <span>{t('Detail lengkap', 'Full details')}</span>
                         <ArrowUpRight className="w-3 h-3" />
-                      </button>
+                      </span>
                     </div>
                   </div>
                 </div>
@@ -552,7 +570,7 @@ export default function CredentialsSection({
                   {previewEvent.date && (
                     <span className="inline-flex items-center gap-1 text-[11px] font-mono text-muted">
                       <Calendar className="w-3 h-3" />
-                      {previewEvent.date}
+                      {formatSpeakingDate(previewEvent.date)}
                     </span>
                   )}
                 </div>
