@@ -5,6 +5,7 @@ import { getProjects } from '@/lib/projects';
 import { getGitHubRepos } from '@/lib/github';
 import { getPublications } from '@/lib/publications';
 import { getCertifications } from '@/lib/certifications';
+import { getSpeakingEvents } from '@/lib/speaking';
 import { getContactData } from '@/lib/contact';
 import { getSocialChannels } from '@/lib/socials';
 import PortfolioPdfView from '@/components/PortfolioPdfView';
@@ -46,6 +47,7 @@ export default async function PortfolioPdfPage() {
     githubRepos,
     publications,
     certifications,
+    speakingEvents,
     contact,
     socials,
   ] = await Promise.all([
@@ -55,6 +57,7 @@ export default async function PortfolioPdfPage() {
     getGitHubRepos(),
     getPublications(),
     getCertifications(),
+    getSpeakingEvents(),
     getContactData(),
     getSocialChannels(),
   ]);
@@ -66,6 +69,7 @@ export default async function PortfolioPdfPage() {
     githubRepos,
     publications,
     certifications,
+    speakingEvents,
     contact,
     socials,
   };

@@ -7,6 +7,7 @@ import { Publication } from './publications';
 import { Certification } from './certifications';
 import { ContactData } from './contact';
 import { SocialChannel } from './socials';
+import { SpeakingEvent } from './speaking';
 
 export interface PortfolioExportData {
   hero: HeroData;
@@ -15,6 +16,7 @@ export interface PortfolioExportData {
   githubRepos: GitHubRepo[];
   publications: Publication[];
   certifications: Certification[];
+  speakingEvents?: SpeakingEvent[];
   contact: ContactData;
   socials?: SocialChannel[];
 }
@@ -27,6 +29,7 @@ export interface PortfolioExportOptions {
   includeGithub?: boolean;
   includePublications?: boolean;
   includeCertifications?: boolean;
+  includeSpeaking?: boolean;
   includeExpertise?: boolean;
 }
 
@@ -68,7 +71,7 @@ export async function exportPortfolioToPdf(
     }
   };
 
-  const { hero, about, projects: rawProjects, githubRepos, publications, certifications, contact } = data;
+  const { hero, about, projects: rawProjects, githubRepos, publications, certifications, speakingEvents, contact } = data;
   const fullName = hero?.name || 'I Putu Agus Wahyu Dupayana';
   const role = isEn && hero?.roleEn ? hero.roleEn : hero?.role || 'Software Engineer & Content Creator';
   const bio = isEn && hero?.bioEn ? hero.bioEn : hero?.bioId || '';
@@ -498,6 +501,42 @@ export async function exportPortfolioToPdf(
       doc.setFontSize(7.8);
       doc.setTextColor(71, 85, 105);
       doc.text(issuerLines, marginLeft + 3, y + 4.2 + titleLines.length * 4.0);
+
+      y += cardHeight + 2.5;
+    });
+  }
+
+  // ================= 6B. SPEAKING ENGAGEMENTS =================
+  if (options.includeSpeaking !== false && speakingEvents && speakingEvents.length > 0) {
+    renderSectionHeader(isEn ? 'SPEAKING ENGAGEMENTS' : 'PENGALAMAN PEMBICARA', 18);
+
+    speakingEvents.forEach((item) => {
+      const titleLines = doc.splitTextToSize(`• ${item.title}`, contentWidth - 40);
+      const metaText = `${item.event}${item.location ? ` • ${item.location}` : ''} (${item.format})`;
+      const metaLines = doc.splitTextToSize(metaText, contentWidth - 10);
+      const cardHeight = titleLines.length * 4.0 + metaLines.length * 3.5 + 4;
+
+      checkPageBreak(cardHeight + 2);
+
+      doc.setFillColor(248, 250, 252);
+      doc.setDrawColor(226, 232, 240);
+      doc.setLineWidth(0.25);
+      doc.roundedRect(marginLeft, y, contentWidth, cardHeight, 1.5, 1.5, 'FD');
+
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(8.8);
+      doc.setTextColor(15, 23, 42);
+      doc.text(titleLines, marginLeft + 3, y + 4.2);
+
+      doc.setFont('helvetica', 'normal');
+      doc.setFontSize(7.5);
+      doc.setTextColor(100, 116, 139);
+      doc.text(item.date || '', marginRight - 3, y + 4.2, { align: 'right' });
+
+      doc.setFont('helvetica', 'normal');
+      doc.setFontSize(7.8);
+      doc.setTextColor(71, 85, 105);
+      doc.text(metaLines, marginLeft + 3, y + 4.2 + titleLines.length * 4.0);
 
       y += cardHeight + 2.5;
     });

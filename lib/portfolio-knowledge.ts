@@ -9,7 +9,7 @@ let cachedKnowledgeBase = '';
  * and dossiers into a single comprehensive knowledge base for the AI assistant.
  */
 export function buildComprehensiveKnowledgeBase(): string {
-  if (cachedKnowledgeBase) {
+  if (process.env.NODE_ENV === 'production' && cachedKnowledgeBase) {
     return cachedKnowledgeBase;
   }
 
@@ -201,6 +201,48 @@ export function buildComprehensiveKnowledgeBase(): string {
     }
   } catch (err) {
     console.error('Error reading projects directory:', err);
+  }
+
+  // 6b. Public Apps Catalog (content/apps/*.json)
+  try {
+    const appsDir = path.join(rootDir, 'content', 'apps');
+    if (fs.existsSync(appsDir)) {
+      const appFiles = fs.readdirSync(appsDir).filter((f) => f.endsWith('.json'));
+      if (appFiles.length > 0) {
+        let appsText = `=== KATALOG APLIKASI PUBLIK (${appFiles.length} APLIKASI) ===\n`;
+        appFiles.forEach((file) => {
+          const app = JSON.parse(fs.readFileSync(path.join(appsDir, file), 'utf-8'));
+          appsText += `* ${app.name || file} (${app.status || 'Live'}, ${app.category || ''}): ${app.tagline || ''}\n`;
+          if (app.description) appsText += `  - Deskripsi: ${app.description}\n`;
+          if (app.url) appsText += `  - URL: ${app.url}\n`;
+          if (Array.isArray(app.platforms)) appsText += `  - Platform: ${app.platforms.join(', ')}\n`;
+        });
+        sections.push(appsText);
+      }
+    }
+  } catch (err) {
+    console.error('Error reading apps directory:', err);
+  }
+
+  // 6c. Speaking Engagements (content/speaking/*.json)
+  try {
+    const speakingDir = path.join(rootDir, 'content', 'speaking');
+    if (fs.existsSync(speakingDir)) {
+      const speakingFiles = fs.readdirSync(speakingDir).filter((f) => f.endsWith('.json'));
+      if (speakingFiles.length > 0) {
+        let speakingText = `=== PENGALAMAN PEMBICARA / SPEAKER (${speakingFiles.length} ACARA) ===\n`;
+        speakingFiles.forEach((file) => {
+          const ev = JSON.parse(fs.readFileSync(path.join(speakingDir, file), 'utf-8'));
+          speakingText += `* ${ev.title || file} — ${ev.event || ''} (${ev.format || ''}, ${ev.date || ''}${ev.location ? `, ${ev.location}` : ''})\n`;
+          if (ev.description) speakingText += `  - Ringkasan: ${ev.description}\n`;
+          if (ev.slidesUrl) speakingText += `  - Slide: ${ev.slidesUrl}\n`;
+          if (ev.recordingUrl) speakingText += `  - Tautan Acara: ${ev.recordingUrl}\n`;
+        });
+        sections.push(speakingText);
+      }
+    }
+  } catch (err) {
+    console.error('Error reading speaking directory:', err);
   }
 
   // 7. Contact & Social Channels (content/socials.json & content/contact.json)

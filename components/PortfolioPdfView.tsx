@@ -22,6 +22,7 @@ import {
   Code2,
   Filter,
   Sparkles,
+  Mic,
 } from 'lucide-react';
 import { useLanguage } from '@/context/LanguageContext';
 import { useTheme } from '@/context/ThemeContext';
@@ -51,10 +52,11 @@ export default function PortfolioPdfView({ data }: PortfolioPdfViewProps) {
   const [includeGithub, setIncludeGithub] = useState<boolean>(true);
   const [includePublications, setIncludePublications] = useState<boolean>(true);
   const [includeCertifications, setIncludeCertifications] = useState<boolean>(true);
+  const [includeSpeaking, setIncludeSpeaking] = useState<boolean>(true);
   const [includeExpertise, setIncludeExpertise] = useState<boolean>(true);
   const [showFilterBar, setShowFilterBar] = useState<boolean>(false);
 
-  const { hero, about, projects: rawProjects, githubRepos, publications, certifications, contact } = data;
+  const { hero, about, projects: rawProjects, githubRepos, publications, certifications, speakingEvents, contact } = data;
   const isEn = lang === 'en';
 
   const fullName = hero?.name || 'I Putu Agus Wahyu Dupayana';
@@ -88,6 +90,24 @@ export default function PortfolioPdfView({ data }: PortfolioPdfViewProps) {
 
   const fileName = `Portofolio_${fullName.replace(/\s+/g, '_')}_${onlyFeatured ? 'Featured_' : ''}${lang.toUpperCase()}.pdf`;
 
+  const handleZoomIn = () => {
+    setZoomLevel((prev) => Math.min(Number((prev + 0.15).toFixed(2)), 1.6));
+  };
+
+  const handleZoomOut = () => {
+    setZoomLevel((prev) => Math.max(Number((prev - 0.15).toFixed(2)), 0.65));
+  };
+
+  const handleResetZoom = () => {
+    setZoomLevel(1.0);
+  };
+
+  const handleBrowserPrint = () => {
+    if (typeof window !== 'undefined') {
+      window.print();
+    }
+  };
+
   // Keyboard Shortcuts for Zooming, Printing, and Exporting
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -106,31 +126,13 @@ export default function PortfolioPdfView({ data }: PortfolioPdfViewProps) {
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [data, isExporting, fileName, lang, onlyFeatured, selectedCategory, includeGithub, includePublications, includeCertifications, includeExpertise]);
-
-  const handleZoomIn = () => {
-    setZoomLevel((prev) => Math.min(Number((prev + 0.15).toFixed(2)), 1.6));
-  };
-
-  const handleZoomOut = () => {
-    setZoomLevel((prev) => Math.max(Number((prev - 0.15).toFixed(2)), 0.65));
-  };
-
-  const handleResetZoom = () => {
-    setZoomLevel(1.0);
-  };
+  }, []);
 
   const handleShareLink = () => {
     if (typeof window !== 'undefined') {
       navigator.clipboard.writeText(window.location.href);
       setIsCopied(true);
       setTimeout(() => setIsCopied(false), 2500);
-    }
-  };
-
-  const handleBrowserPrint = () => {
-    if (typeof window !== 'undefined') {
-      window.print();
     }
   };
 
@@ -147,6 +149,7 @@ export default function PortfolioPdfView({ data }: PortfolioPdfViewProps) {
         includeGithub,
         includePublications,
         includeCertifications,
+        includeSpeaking,
         includeExpertise,
       });
       setIsSuccess(true);
@@ -383,6 +386,15 @@ export default function PortfolioPdfView({ data }: PortfolioPdfViewProps) {
                     className="rounded border-slate-300 text-blue-600 focus:ring-blue-500 cursor-pointer"
                   />
                   <span>{t('Sertifikasi', 'Certificates')}</span>
+                </label>
+                <label className="inline-flex items-center gap-1.5 cursor-pointer text-sub hover:text-main">
+                  <input
+                    type="checkbox"
+                    checked={includeSpeaking}
+                    onChange={(e) => setIncludeSpeaking(e.target.checked)}
+                    className="rounded border-slate-300 text-blue-600 focus:ring-blue-500 cursor-pointer"
+                  />
+                  <span>{t('Pembicara', 'Speaking')}</span>
                 </label>
               </div>
             </div>
@@ -657,6 +669,41 @@ export default function PortfolioPdfView({ data }: PortfolioPdfViewProps) {
                           {cert.skills.join(', ')}
                         </p>
                       )}
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {/* 6B. Speaking Engagements */}
+            {includeSpeaking && speakingEvents && speakingEvents.length > 0 && (
+              <div className="portfolio-section space-y-4">
+                <div className="flex items-center gap-2 border-b border-slate-200 dark:border-slate-800 pb-2">
+                  <Mic className="w-4 h-4 text-blue-600 dark:text-blue-400" />
+                  <h2 className="text-sm font-bold uppercase font-mono tracking-wider text-blue-600 dark:text-blue-400">
+                    {t('Pengalaman Pembicara', 'Speaking Engagements')} ({speakingEvents.length})
+                  </h2>
+                </div>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  {speakingEvents.map((item) => (
+                    <div
+                      key={item.slug}
+                      className="portfolio-item p-3.5 rounded-lg bg-slate-50 dark:bg-slate-800/40 border border-slate-200 dark:border-slate-800 space-y-1"
+                    >
+                      <div className="flex items-start justify-between gap-2">
+                        <h3 className="text-xs font-bold text-slate-900 dark:text-white leading-tight">
+                          {item.title}
+                        </h3>
+                        <span className="text-[10px] font-mono text-slate-400 shrink-0">
+                          {item.date}
+                        </span>
+                      </div>
+                      <p className="text-[11px] font-mono text-blue-600 dark:text-blue-400">
+                        {item.event}
+                      </p>
+                      <p className="text-[10px] text-slate-500 dark:text-slate-400">
+                        {item.format}{item.location ? ` • ${item.location}` : ''}
+                      </p>
                     </div>
                   ))}
                 </div>

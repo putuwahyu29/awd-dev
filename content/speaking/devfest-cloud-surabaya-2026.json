@@ -1,0 +1,13 @@
+{
+  "title": "Architecting Autonomous Logistics Agents: Scalable Multimodal Workflows with Gemini, Firebase, and Cloud Run",
+  "event": "DevFest Cloud Surabaya 2026 — GDG Cloud Surabaya & Women Techmakers",
+  "format": "Offline",
+  "role": "Workshop Speaker",
+  "date": "2026-11-21",
+  "location": "BINUS School Surabaya, Surabaya",
+  "image": "/images/speaking/devfest-cloud-surabaya-2026-autonomous-logistics-agents.jpg",
+  "description": "Sesi workshop teknis membahas perancangan arsitektur autonomous logistics agents dan alur kerja multimodal yang skalabel menggunakan Gemini, Firebase, dan Google Cloud Run.",
+  "slidesUrl": "",
+  "recordingUrl": "https://devfest.gdgcloudsurabaya.org",
+  "pinned": true
+}

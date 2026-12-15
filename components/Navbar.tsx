@@ -36,7 +36,7 @@ export default function Navbar() {
         setActiveSection('apps');
         return;
       }
-      const sections = ['home', 'about', 'projects', 'github', 'publications', 'certifications', 'creator', 'blog', 'contact'];
+      const sections = ['home', 'about', 'apps', 'projects', 'credentials', 'blog', 'contact'];
       const scrollPosition = window.scrollY + 200;
 
       for (const section of sections) {
@@ -70,12 +70,12 @@ export default function Navbar() {
   }, []);
 
   const navLinks = [
-    { name: t('Proyek', 'Projects'), href: '/#projects', id: 'projects' },
+    { name: t('Tentang', 'About'), href: '/#about', id: 'about' },
     { name: t('Aplikasi', 'Apps'), href: '/apps', id: 'apps' },
-    { name: 'GitHub', href: '/#github', id: 'github' },
-    { name: t('Publikasi', 'Publications'), href: '/#publications', id: 'publications' },
-    { name: t('Sertifikasi', 'Certifications'), href: '/#certifications', id: 'certifications' },
+    { name: t('Proyek', 'Projects'), href: '/#projects', id: 'projects' },
+    { name: t('Kredensial', 'Credentials'), href: '/#credentials', id: 'credentials' },
     { name: 'Blog', href: '/#blog', id: 'blog' },
+    { name: t('Kontak', 'Contact'), href: '/#contact', id: 'contact' },
   ];
 
   return (

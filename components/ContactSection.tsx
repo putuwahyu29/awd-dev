@@ -1,7 +1,8 @@
 'use client';
 
 import { useState } from 'react';
-import { Mail, Copy, Check, Send } from 'lucide-react';
+import Link from 'next/link';
+import { Mail, Copy, Check, Send, ArrowUpRight } from 'lucide-react';
 import { useLanguage } from '@/context/LanguageContext';
 import { ContactData } from '@/lib/contact';
 
@@ -44,7 +45,7 @@ export default function ContactSection({ data }: ContactSectionProps) {
           </p>
         </div>
 
-        {/* Minimal Card */}
+        {/* Focused Email Card */}
         <div className="max-w-xl mx-auto p-6 sm:p-8 rounded-2xl bg-card border border-main shadow-sm space-y-6">
           <div className="space-y-1">
             <p className="text-xs font-mono text-muted">
@@ -81,6 +82,17 @@ export default function ContactSection({ data }: ContactSectionProps) {
               )}
             </button>
           </div>
+        </div>
+
+        {/* Clean Link to All Links Hub Below Card */}
+        <div className="mt-5">
+          <Link
+            href="/links"
+            className="inline-flex items-center gap-1.5 text-xs font-mono font-bold text-blue-600 dark:text-blue-400 hover:underline"
+          >
+            <span>{t('Atau kunjungi halaman tautan lengkap (/links)', 'Or visit the full links hub (/links)')}</span>
+            <ArrowUpRight className="w-3.5 h-3.5" />
+          </Link>
         </div>
       </div>
     </section>

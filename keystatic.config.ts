@@ -58,8 +58,8 @@ export default config({
         ),
     },
     navigation: {
-      '📁 KONTEN PORTOFOLIO': ['apps', 'projects', 'certifications', 'publications'],
-      '👤 PROFIL & INFORMASI': ['hero', 'about', 'cv', 'cvEn', 'contact', 'socials'],
+      '📁 KONTEN PORTOFOLIO': ['apps', 'projects', 'certifications', 'publications', 'speaking'],
+      '👤 PROFIL & INFORMASI': ['hero', 'about', 'cv', 'cvEn', 'contact', 'socials', 'tiktok'],
       '⚙️ MASTER DATA': ['techStackMaster', 'categoriesMaster'],
     },
   },
@@ -456,6 +456,40 @@ export default config({
         ),
       },
     }),
+    tiktok: singleton({
+      label: 'Konten TikTok Pilihan',
+      path: 'content/tiktok',
+      format: { data: 'json' },
+      schema: {
+        profileUrl: fields.text({
+          label: 'URL Profil TikTok',
+          defaultValue: 'https://www.tiktok.com/@aguswahyudupayana',
+        }),
+        videos: fields.array(
+          fields.object({
+            url: fields.text({
+              label: 'URL Video TikTok (misal: https://www.tiktok.com/@aguswahyudupayana/video/...)',
+            }),
+            badge: fields.text({
+              label: 'Label / Badge Opsional (misal: Pinned, Top Views, Tutorial)',
+            }),
+            customTitle: fields.text({
+              label: 'Judul Cadangan (Opsional, dipakai jika oEmbed tidak tersedia)',
+            }),
+            thumbnail: fields.image({
+              label: 'Thumbnail Cadangan (Opsional, dipakai jika oEmbed tidak mengembalikan gambar)',
+              directory: 'public/images/tiktok',
+              publicPath: '/images/tiktok/',
+            }),
+          }),
+          {
+            label: 'Daftar 3 Konten TikTok Teratas',
+            itemLabel: (props) =>
+              props.fields.customTitle.value || props.fields.badge.value || props.fields.url.value || 'Video TikTok',
+          }
+        ),
+      },
+    }),
   },
   collections: {
     apps: collection({
@@ -632,6 +666,43 @@ export default config({
           itemLabel: (props: { value: string }) => props.value,
         }),
         content: fields.markdoc({ label: 'Abstrak / Ringkasan', extension: 'md' }),
+      },
+    }),
+    speaking: collection({
+      label: 'Speaker & Pembicara',
+      slugField: 'title',
+      path: 'content/speaking/*',
+      format: { data: 'json' },
+      schema: {
+        title: fields.slug({ name: { label: 'Judul Materi / Sesi' } }),
+        event: fields.text({ label: 'Nama Acara / Penyelenggara' }),
+        format: fields.select({
+          label: 'Format Acara',
+          options: [
+            { label: 'Online', value: 'Online' },
+            { label: 'Offline', value: 'Offline' },
+            { label: 'Hybrid', value: 'Hybrid' },
+          ],
+          defaultValue: 'Online',
+        }),
+        role: fields.text({
+          label: 'Peran (misal: Speaker, Guest Speaker, Mentor)',
+          defaultValue: 'Speaker',
+        }),
+        date: fields.text({ label: 'Tanggal Acara (YYYY-MM-DD)' }),
+        location: fields.text({ label: 'Lokasi / Platform (misal: Surabaya / Zoom)' }),
+        image: fields.image({
+          label: 'Foto Kegiatan / Poster Acara (Opsional)',
+          directory: 'public/images/speaking',
+          publicPath: '/images/speaking/',
+        }),
+        description: fields.text({ label: 'Ringkasan Materi', multiline: true }),
+        slidesUrl: fields.text({ label: 'URL Slide Materi (Opsional)' }),
+        recordingUrl: fields.text({ label: 'URL Rekaman / Dokumentasi (Opsional)' }),
+        pinned: fields.checkbox({
+          label: 'Sematkan di Paling Atas (Pinned)',
+          defaultValue: false,
+        }),
       },
     }),
   },
