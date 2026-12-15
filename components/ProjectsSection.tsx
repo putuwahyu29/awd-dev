@@ -14,6 +14,34 @@ interface ProjectsSectionProps {
   limit?: number;
 }
 
+const PROJECT_FILTER_GROUPS = [
+  { key: 'Semua', labelId: 'Semua', labelEn: 'All', matches: [] as string[] },
+  {
+    key: 'web-sistem',
+    labelId: 'Web & Sistem',
+    labelEn: 'Web & Systems',
+    matches: ['Aplikasi Web', 'Sistem Enterprise'],
+  },
+  {
+    key: 'mobile-api',
+    labelId: 'Mobile & API',
+    labelEn: 'Mobile & API',
+    matches: ['Aplikasi Mobile', 'Mobile & API'],
+  },
+  {
+    key: 'data-ai',
+    labelId: 'Data & AI',
+    labelEn: 'Data & AI',
+    matches: ['Data & Analytics'],
+  },
+  {
+    key: 'desktop',
+    labelId: 'Desktop',
+    labelEn: 'Desktop',
+    matches: ['Aplikasi Desktop'],
+  },
+];
+
 export default function ProjectsSection({
   initialProjects,
   isHomePage = false,
@@ -25,19 +53,16 @@ export default function ProjectsSection({
 
   const { t } = useLanguage();
 
-  // Dynamically extract all unique categories across projects (flattening multi-categories)
-  const categories = [
-    'Semua',
-    ...Array.from(new Set(initialProjects.flatMap((p) => p.categories || [p.category]))).sort(),
-  ];
+  const activeGroup = PROJECT_FILTER_GROUPS.find((g) => g.key === selectedCategory);
 
-  // Filter by category (matching any of project's categories)
+  // Filter by streamlined category group
   let filteredProjects =
-    selectedCategory === 'Semua'
+    !activeGroup || activeGroup.key === 'Semua'
       ? initialProjects
-      : initialProjects.filter((p) =>
-          (p.categories || [p.category]).includes(selectedCategory)
-        );
+      : initialProjects.filter((p) => {
+          const projCats = p.categories || [p.category];
+          return projCats.some((c) => activeGroup.matches.includes(c));
+        });
 
   // Search filter if on standalone projects page or if user types search
   if (searchQuery.trim() !== '') {
@@ -97,17 +122,17 @@ export default function ProjectsSection({
           )}
 
           <div className="flex flex-wrap items-center gap-2">
-            {categories.map((cat) => (
+            {PROJECT_FILTER_GROUPS.map((group) => (
               <button
-                key={cat}
-                onClick={() => setSelectedCategory(cat)}
-                className={`px-3.5 py-1.5 rounded-md text-xs font-medium transition-colors ${
-                  selectedCategory === cat
+                key={group.key}
+                onClick={() => setSelectedCategory(group.key)}
+                className={`px-3.5 py-1.5 rounded-md text-xs font-medium transition-colors cursor-pointer ${
+                  selectedCategory === group.key
                     ? 'bg-blue-600 text-white font-bold shadow-xs'
                     : 'bg-card text-sub hover:text-main border border-main'
                 }`}
               >
-                {t(cat)}
+                {t(group.labelId, group.labelEn)}
               </button>
             ))}
           </div>

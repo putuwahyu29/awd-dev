@@ -24,6 +24,7 @@ import { Certification } from '@/lib/certifications';
 import { GitHubRepo } from '@/lib/github';
 import { SpeakingEvent } from '@/lib/speaking';
 import { useLanguage } from '@/context/LanguageContext';
+import { formatDisplayDate } from '@/lib/format-date';
 
 interface CredentialsSectionProps {
   publications: Publication[];
@@ -60,22 +61,6 @@ export default function CredentialsSection({
   speakingEvents = [],
 }: CredentialsSectionProps) {
   const { lang, t } = useLanguage();
-
-  const formatSpeakingDate = (dateStr?: string) => {
-    if (!dateStr) return '';
-    const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(dateStr.trim());
-    if (!match) return dateStr;
-    const year = Number(match[1]);
-    const month = Number(match[2]) - 1;
-    const day = Number(match[3]);
-    const date = new Date(Date.UTC(year, month, day));
-    return new Intl.DateTimeFormat(lang === 'id' ? 'id-ID' : 'en-US', {
-      day: 'numeric',
-      month: 'long',
-      year: 'numeric',
-      timeZone: 'UTC',
-    }).format(date);
-  };
 
   const availableTabs: { key: TabKey; label: string; count: number }[] = [
     { key: 'speaking' as TabKey, label: t('Speaker', 'Speaking'), count: speakingEvents.length },
@@ -420,7 +405,7 @@ export default function CredentialsSection({
                         {item.date && (
                           <span className="inline-flex items-center gap-1 text-[11px] font-mono text-muted shrink-0">
                             <Calendar className="w-3 h-3" />
-                            {formatSpeakingDate(item.date)}
+                            {formatDisplayDate(item.date, lang)}
                           </span>
                         )}
                       </div>
@@ -570,7 +555,7 @@ export default function CredentialsSection({
                   {previewEvent.date && (
                     <span className="inline-flex items-center gap-1 text-[11px] font-mono text-muted">
                       <Calendar className="w-3 h-3" />
-                      {formatSpeakingDate(previewEvent.date)}
+                      {formatDisplayDate(previewEvent.date, lang)}
                     </span>
                   )}
                 </div>

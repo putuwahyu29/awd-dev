@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ArrowLeft, ExternalLink, Calendar, Code2, CheckCircle } from 'lucide-react';
 import { getProjects } from '@/lib/projects';
+import { formatDisplayDate } from '@/lib/format-date';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import ProjectGallerySlideshow from '@/components/ProjectGallerySlideshow';
@@ -200,7 +201,7 @@ export default async function ProjectDetailPage({ params }: ProjectSlugPageProps
                 {project.date && (
                   <span className="flex items-center gap-1 text-xs font-mono text-muted border border-main px-2.5 py-0.5 rounded-md bg-main">
                     <Calendar className="w-3 h-3 text-sub" />
-                    {project.date}
+                    {formatDisplayDate(project.date, 'id')}
                   </span>
                 )}
               </div>
